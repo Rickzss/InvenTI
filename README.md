@@ -89,6 +89,12 @@ São contas de demonstração. Ao subir a aplicação, só as duas primeiras sã
 | flavio.silva@inventi.com | user123 | Administrador (inativo, não consegue entrar) |
 
 
+## Banco de dados
+
+![Diagrama do banco de dados](docs/diagrama_bd.png)
+
+O diagrama mostra as tabelas que a aplicação usa. O script `bd_inventi.sql` também cria `emprestimos` e `historico`, que ainda não têm código.
+
 ## Estrutura do projeto
 
 ```
@@ -103,7 +109,7 @@ src/main/resources
 ├── templates/     páginas Thymeleaf
 └── static/        CSS e imagens
 bd_inventi.sql     script do banco com dados de exemplo
-diagrama_bd.pdf    diagrama do banco
+docs/diagrama_bd.png    diagrama do banco
 ```
 
 ## Etapas do projeto
