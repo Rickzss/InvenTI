@@ -12,6 +12,6 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(new AuthInterceptor())
                 .addPathPatterns("/**")
                 .excludePathPatterns("/login", "/logout", "/css/**", "/images/**",
-                        "/favicon.ico", "/error", "/h2-console/**");
+                        "/favicon.ico", "/error");
     }
 }
