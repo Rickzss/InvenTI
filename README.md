@@ -77,12 +77,8 @@ Atenção: o script começa com `DROP TABLE`, então ele apaga as tabelas que j�
 
 ## Usuários de teste
 
-| E-mail | Senha | Perfil |
-| --- | --- | --- |
-| admin@inventi.com | admin123 | Administrador |
-| solicitante@inventi.com | user123 | Solicitante |
-
-São contas de demonstração. Se o sistema for usado fora do ambiente de estudo, troque essas senhas ou não rode a carga inicial. O script SQL cria alguns outros usuários de exemplo, listados no cabeçalho do arquivo.
+São contas de demonstração, criadas na primeira execução se o banco estiver sem usuários.
+Defina INVENTI_DEMO_USERS=false antes de subir a aplicação e crie o administrador por outro meio.
 
 ## Estrutura do projeto
 

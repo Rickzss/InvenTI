@@ -2,6 +2,9 @@ package com.inventi.inventidemo.config;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -16,20 +19,26 @@ import com.inventi.inventidemo.util.SenhaUtil;
 
 /**
  * Carga inicial (só roda se as tabelas estiverem vazias): setores, tipos de
- * equipamento e dois usuários de teste. TROQUE as senhas fora do ambiente de demonstração.
+ * equipamento e, opcionalmente, dois usuários de demonstração.
  */
+
 @Component
 public class DataInitializer implements CommandLineRunner {
+
+    private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
 
     private final SetorRepository setorRepository;
     private final CategoriaRepository categoriaRepository;
     private final UsuarioRepository usuarioRepository;
+    private final boolean criarUsuariosDemo;
 
     public DataInitializer(SetorRepository setorRepository, CategoriaRepository categoriaRepository,
-            UsuarioRepository usuarioRepository) {
+            UsuarioRepository usuarioRepository,
+            @Value("${inventi.demo-users:true}") boolean criarUsuariosDemo) {
         this.setorRepository = setorRepository;
         this.categoriaRepository = categoriaRepository;
         this.usuarioRepository = usuarioRepository;
+        this.criarUsuariosDemo = criarUsuariosDemo;
     }
 
     @Override
@@ -44,11 +53,13 @@ public class DataInitializer implements CommandLineRunner {
                 categoriaRepository.save(new Categoria(nome));
             }
         }
-        if (usuarioRepository.count() == 0) {
+        if (criarUsuariosDemo && usuarioRepository.count() == 0) {
             Setor ti = setorRepository.findByNome("TI").orElse(null);
             Setor rh = setorRepository.findByNome("RH").orElse(null);
             usuarioRepository.save(novoUsuario("Admin", "admin@inventi.com", "admin123", Perfil.ADMINISTRADOR, ti));
             usuarioRepository.save(novoUsuario("Ricardo Passos", "solicitante@inventi.com", "user123", Perfil.USUARIO, rh));
+            log.warn("Usuários de DEMONSTRAÇÃO criados (admin@inventi.com e solicitante@inventi.com). "
+                    + "Troque as senhas ou defina INVENTI_DEMO_USERS=false fora do ambiente de estudo.");
         }
     }
 
