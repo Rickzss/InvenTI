@@ -77,8 +77,17 @@ Atenção: o script começa com `DROP TABLE`, então ele apaga as tabelas que j�
 
 ## Usuários de teste
 
-São contas de demonstração, criadas na primeira execução se o banco estiver sem usuários.
-Defina INVENTI_DEMO_USERS=false antes de subir a aplicação e crie o administrador por outro meio.
+São contas de demonstração. Ao subir a aplicação, só as duas primeiras são criadas (se o banco estiver sem usuários e `INVENTI_DEMO_USERS` não for `false`). O script `bd_inventi.sql` cria todas.
+
+| E-mail | Senha | Perfil |
+| --- | --- | --- |
+| admin@inventi.com | admin123 | Administrador |
+| solicitante@inventi.com | user123 | Solicitante |
+| eduardo.alcantara@inventi.com | admin123 | Administrador |
+| henrique.espindola@inventi.com | user123 | Administrador |
+| laiane.santos@inventi.com | user123 | Solicitante |
+| flavio.silva@inventi.com | user123 | Administrador (inativo, não consegue entrar) |
+
 
 ## Estrutura do projeto
 

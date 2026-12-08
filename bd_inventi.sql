@@ -3,13 +3,12 @@
 -- Alinhado com as entidades JPA do projeto (usuarios, setores, categorias,
 -- equipamentos, solicitacoes) + dados de exemplo para subir a aplicação.
 --
--- Logins de exemplo:
-
---   flavio.silva@inventi.com / admin123    (Administrador)  
---   henrique.espindola@inventi.com / admin123 (Administrador)  
---   eduardo.alcantara@inventi.com  / admin123  (Administrador)
---   solicitante@inventi.com  / user123   (Solicitante)
---   laiane.santos@inventi.com / admin123 (Solicitante) 
+-- ATENÇÃO
+--  * Este script APAGA (DROP TABLE) as tabelas do InvenTI antes de recriar.
+--    Não rode em um banco com dados que importam.
+--  * Os usuários criados aqui são só de DEMONSTRAÇÃO, com senhas fracas.
+--    Os logins estão no README. Fora do ambiente de estudo, não use este
+--    script: troque as senhas ou remova os usuários de exemplo.
 -- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS inventi
