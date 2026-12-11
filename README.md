@@ -95,6 +95,14 @@ São contas de demonstração. Ao subir a aplicação, só as duas primeiras sã
 
 O diagrama mostra as tabelas que a aplicação usa. O script `bd_inventi.sql` também cria `emprestimos` e `historico`, que ainda não têm código.
 
+## Testes
+
+```bash
+./mvnw test
+```
+
+Os testes usam um banco H2 em memória (perfil `test`), então rodam sem MySQL e sem configurar variáveis. No Windows: `mvnw.cmd test`.
+
 ## Estrutura do projeto
 
 ```
@@ -130,12 +138,12 @@ docs/diagrama_bd.png    diagrama do banco
 
 ## O que ainda falta
 
-- Empréstimos e histórico de movimentação. As tabelas existem no script, mas o código ainda não usa.
+- Empréstimos e histórico de movimentação.
 - Ligar uma solicitação concluída ao equipamento entregue.
 - Spring Security (proteção contra CSRF e controle de acesso mais completo) e limite de tentativas de login.
 - Validação dos formulários com Bean Validation e paginação das listas.
-- Testes automatizados. Hoje só existe o teste de carregamento do contexto, e ele precisa do MySQL rodando.
-- Atualizar o diagrama do banco para refletir as tabelas atuais.
+
+
 
 ## Equipe
 
