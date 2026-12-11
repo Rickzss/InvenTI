@@ -94,4 +94,36 @@ class AcessoPorPerfilTest {
         mvc.perform(post("/login").param("email", "inativo.teste@inventi.com").param("senha", "senha-teste"))
                 .andExpect(redirectedUrl("/login"));
     }
+
+        private Usuario criarUsuario(String email, String senha, Perfil perfil, boolean ativo) {
+        Usuario usuario = new Usuario();
+        usuario.setNome("Teste " + email);
+        usuario.setEmail(email);
+        usuario.setSenha(SenhaUtil.gerarHash(senha));
+        usuario.setPerfil(perfil);
+        usuario.setAtivo(ativo);
+        return usuarioRepository.saveAndFlush(usuario);
+    }
+
+    @Test
+    void administradorRebaixadoPerdeOAcessoNaMesmaSessao() throws Exception {
+        Usuario admin = criarUsuario("admin.rebaixado@inventi.com", "senha-teste", Perfil.ADMINISTRADOR, true);
+        MockHttpSession sessao = entrar("admin.rebaixado@inventi.com", "senha-teste");
+
+        admin.setPerfil(Perfil.USUARIO);
+        usuarioRepository.saveAndFlush(admin);
+
+        mvc.perform(get("/equipamentos").session(sessao)).andExpect(redirectedUrl("/solicitacao"));
+    }
+
+    @Test
+    void usuarioInativadoPerdeOAcessoNaMesmaSessao() throws Exception {
+        Usuario admin = criarUsuario("admin.inativado@inventi.com", "senha-teste", Perfil.ADMINISTRADOR, true);
+        MockHttpSession sessao = entrar("admin.inativado@inventi.com", "senha-teste");
+
+        admin.setAtivo(false);
+        usuarioRepository.saveAndFlush(admin);
+
+        mvc.perform(get("/home").session(sessao)).andExpect(redirectedUrl("/login"));
+    }
 }
