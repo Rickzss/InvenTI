@@ -27,9 +27,8 @@ Quem não está logado cai na tela de login, e o solicitante não enxerga as tel
 
 - Java 21
 - Spring Boot 4.1 (Web MVC e Data JPA)
-- Thymeleaf, HTML e CSS
+- Thymeleaf, Spring Security,  HTML e CSS
 - MySQL
-- Maven (o wrapper `mvnw` já vem no projeto)
 
 As senhas são guardadas com PBKDF2 e salt (classe `SenhaUtil`), nunca em texto puro.
 
@@ -140,7 +139,7 @@ docs/diagrama_bd.png    diagrama do banco
 
 - Empréstimos e histórico de movimentação.
 - Ligar uma solicitação concluída ao equipamento entregue.
-- Spring Security (proteção contra CSRF e controle de acesso mais completo) e limite de tentativas de login.
+- Migrar o login e o controle de acesso para o Spring Security e limitar as tentativas de login
 - Validação dos formulários com Bean Validation e paginação das listas.
 
 
